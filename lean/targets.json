@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234452-9567-SamadzadehMojdehNadimiPairedCoalitionBinaryTree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $h$, let $T(h)$ be the perfect binary tree of height $h$. The conjecture asserts that\n$$\n\\operatorname{PC}(T(h)) =\n\\begin{cases}\n5 & \\text{if } h=2,\\\\\n3 & \\text{if } h\\text{ is odd},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+          "title": "Paired coalition numbers of perfect binary trees (Samadzadeh–Mojdeh–Nadimi, Conjecture 1)",
+          "value": "The proposed formula specifies at which heights these trees admit a paired coalition partition and the maximum number of parts at each such height."
+        },
+        "zh": {
+          "statement": "对每个正整数 $h$，设 $T(h)$ 为高度为 $h$ 的完美二叉树。猜想断言\n$$\n\\operatorname{PC}(T(h)) =\n\\begin{cases}\n5 & h=2,\\\\\n3 & h\\text{ 为奇数},\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$",
+          "title": "完美二叉树的配对联盟数（Samadzadeh–Mojdeh–Nadimi 猜想 1）",
+          "value": "该公式预测哪些高度的完美二叉树具有配对联盟划分，以及这些高度各自能达到的最大部分数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Samadzadeh",
+          "Doost Ali Mojdeh",
+          "Reza Nadimi"
+        ],
+        "locator": "§4.2 “Perfect binary trees”, Conjecture 1, printed and PDF p. 12.",
+        "path": "README.md",
+        "prior_credit": "Samadzadeh, Mojdeh and Nadimi posed Conjecture 1 in the cited version. TrureTuring’s fixed Lean result refutes the full conjecture by certifying a five-part paired coalition partition at height 5, where the conjecture predicts 3.",
+        "revision": "dadf807706a7dd08a461a7efda24587dcec4c0f9",
+        "sha256": "fdb1bc2ae92f8c545695480d6ef9bc91f8b2d8e82dfe2d724a1f6db2bf606e2d"
+      },
+      "state": "preparing",
+      "target_digest": "96e60870dd62ea7a0754bc89f5a97e963dc5b1363b9efab743a8cde331217d31"
+    }
+  }
 }
