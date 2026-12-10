@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In $T(h)$ the root has depth $0$, each internal vertex has two children, and all leaves have depth $h$. The tree is viewed as a finite simple undirected graph.",
+      "id": "perfect-binary-tree",
+      "lean_fragment": "def SamadzadehPairedCoalition.perfectBinaryTree (h : ℕ) :\n    SimpleGraph (Fin (2 ^ (h + 1) - 1)) :=\n  SimpleGraph.fromRel fun x y =>\n    y.val + 1 = 2 * (x.val + 1) ∨ y.val + 1 = 2 * (x.val + 1) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S$ of vertices of $G$ is paired dominating if every vertex outside $S$ has a neighbor in $S$ and the induced graph $G[S]$ has a perfect matching.",
+      "id": "paired-domination",
+      "lean_fragment": "def SamadzadehPairedCoalition.IsPairedDominating {V : Type*}\n    (G : SimpleGraph V) (S : Set V) : Prop :=\n  (∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w) ∧\n    ∃ M : G.Subgraph, M.verts = S ∧ M.IsMatching",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two disjoint vertex sets form a paired coalition if neither is paired dominating and their union is paired dominating.",
+      "id": "paired-coalition",
+      "lean_fragment": "  Disjoint A B ∧ ¬ SamadzadehPairedCoalition.IsPairedDominating G A ∧\n    ¬ SamadzadehPairedCoalition.IsPairedDominating G B ∧\n    SamadzadehPairedCoalition.IsPairedDominating G (A ∪ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A paired coalition partition is a partition of the vertices into nonempty parts such that each part forms a paired coalition with another part.",
+      "id": "pc-partition",
+      "lean_fragment": "  (∀ A ∈ π, A.Nonempty) ∧ (π : Set (Set V)).PairwiseDisjoint id ∧\n    (∀ v, ∃ A ∈ π, v ∈ A) ∧\n    ∀ A ∈ π, ¬ SamadzadehPairedCoalition.IsPairedDominating G A ∧\n      ∃ B ∈ π, B ≠ A ∧ SamadzadehPairedCoalition.IsPairedCoalition G A B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paired coalition number $\\operatorname{PC}(G)$ is the largest number of parts in such a partition, or $0$ if no such partition exists.",
+      "id": "maximum-and-zero",
+      "lean_fragment": "  sSup {k | ∃ π : Finset (Set V), SamadzadehPairedCoalition.IsPCPartition G π ∧ π.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $h$, let $T(h)$ be the perfect binary tree of height $h$.",
+      "id": "positive-height",
+      "lean_fragment": "  ∀ h : ℕ, 1 ≤ h →\n    SamadzadehPairedCoalition.pcNumber (SamadzadehPairedCoalition.perfectBinaryTree h) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5 & \\text{if } h=2,\\\\",
+      "id": "height-two-value",
+      "lean_fragment": "if h = 2 then 5 else if Odd h then 3 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3 & \\text{if } h\\text{ is odd},\\\\",
+      "id": "odd-height-value",
+      "lean_fragment": "else if Odd h then 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0 & \\text{otherwise}.",
+      "id": "remaining-height-value",
+      "lean_fragment": "then 3 else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dadf807706a7dd08a461a7efda24587dcec4c0f9",
+  "reading": {
+    "en": {
+      "contribution": "The formal target encodes a perfect binary tree by heap labels and the paired coalition number by attainable partition orders. The fixed TrureTuring theorem gives a five-part partition at height five, contradicting the conjectured value three.",
+      "credit": "Mohammad Reza Samadzadeh, Doost Ali Mojdeh and Reza Nadimi posed Conjecture 1 in Paired coalition in graphs, arXiv:2402.10842v4, §4.2, p. 12. The later Lean refutation is credited to TrureTuring.",
+      "motivation": "The exact paired coalition number would identify which heights admit a paired coalition partition and give the maximum number of parts whenever a partition exists.",
+      "statement": "For every positive integer $h$, let $T(h)$ be the perfect binary tree of height $h$. The conjecture asserts that\n$$\n\\operatorname{PC}(T(h)) =\n\\begin{cases}\n5 & \\text{if } h=2,\\\\\n3 & \\text{if } h\\text{ is odd},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "title": "Paired coalition numbers of perfect binary trees (Samadzadeh–Mojdeh–Nadimi, Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标用堆标号构造完美二叉树，用可达到的划分阶数定义配对联盟数。TrureTuring 的固定定理给出高度 5 的五部分划分，与猜想给出的 3 矛盾。",
+      "credit": "Mohammad Reza Samadzadeh、Doost Ali Mojdeh 和 Reza Nadimi 在《Paired coalition in graphs》arXiv:2402.10842v4 第 4.2 节第 12 页提出猜想 1。后续 Lean 否证归功于 TrureTuring。",
+      "motivation": "确定配对联盟数，就能判定哪些高度的完美二叉树存在配对联盟划分，以及存在划分时最多能分成多少部分。",
+      "statement": "对每个正整数 $h$，设 $T(h)$ 为高度为 $h$ 的完美二叉树。猜想断言\n$$\n\\operatorname{PC}(T(h)) =\n\\begin{cases}\n5 & h=2,\\\\\n3 & h\\text{ 为奇数},\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$",
+      "title": "完美二叉树的配对联盟数（Samadzadeh–Mojdeh–Nadimi 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234452-9567-SamadzadehMojdehNadimiPairedCoalitionBinaryTree",
+  "review_scope": {
+    "boundary_cases": "The cases h = 1, 2, 3 and 4 take the values 3, 5, 3 and 0 in the proposed formula. The section starts at h = 1. Zero partition number handles the absence of a partition.",
+    "correspondence": {
+      "conclusion": "The target gives equality to five at height two, three at odd heights and zero at all other positive heights, in the same order as the paper.",
+      "correspondence": "The positive-height binder selects the heap tree, pcNumber applies the source partition maximum, and the nested conditional reproduces the displayed cases.",
+      "definitions": "Section 1, p. 2 and §4.2, p. 9 define the graph conventions, paired domination, coalition, vertex partition, PC and height. Each definition has a corresponding Lean expression in the frozen target.",
+      "hypotheses": "The only quantitative hypothesis is that the natural-number height is positive. The finite simple undirected perfect binary tree at that height is supplied by the tree constructor.",
+      "reviewer": "site-review-tcyQ6UWBOjoOCSOCvOqSFILoYVCPCFl86KjGnwtNjg0",
+      "scope": "This registration covers Conjecture 1. The p. 12 remark about excluding value four for h ≥ 5 and the §6 research problems have their own source coordinates.",
+      "source_statement": "Conjecture 1 in arXiv:2402.10842v4, §4.2, p. 12, gives three exact values of PC(T(h)) according to height. Section 4.2 begins with the positive heights one and two."
+    },
+    "dependencies": "The frozen source target uses only Mathlib imports, graph adjacency and matching subgraphs, set and finset predicates, and the natural supremum. The later disproof is cited separately at its pinned revision.",
+    "domains": "The height and partition orders are natural numbers. The graph at height h has 2^(h+1) − 1 vertices, with the same undirected adjacency and root-to-leaf height as in the paper.",
+    "nonvacuity": "The construction provides a tree at every positive height. Height one already admits the three-singleton pc-partition, and height five is a permitted odd instance.",
+    "preparer": "site-publication-dadf807706a7dd08a461a7efda24587dcec4c0f9",
+    "reviewer": "site-review-tcyQ6UWBOjoOCSOCvOqSFILoYVCPCFl86KjGnwtNjg0",
+    "source_sha256": "fdb1bc2ae92f8c545695480d6ef9bc91f8b2d8e82dfe2d724a1f6db2bf606e2d",
+    "target_digest": "96e60870dd62ea7a0754bc89f5a97e963dc5b1363b9efab743a8cde331217d31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Samadzadeh",
+      "Doost Ali Mojdeh",
+      "Reza Nadimi"
+    ],
+    "locator": "§4.2 “Perfect binary trees”, Conjecture 1, printed and PDF p. 12.",
+    "path": "README.md",
+    "prior_credit": "Samadzadeh, Mojdeh and Nadimi posed Conjecture 1 in the cited version. TrureTuring’s fixed Lean result refutes the full conjecture by certifying a five-part paired coalition partition at height 5, where the conjecture predicts 3.",
+    "revision": "dadf807706a7dd08a461a7efda24587dcec4c0f9",
+    "sha256": "fdb1bc2ae92f8c545695480d6ef9bc91f8b2d8e82dfe2d724a1f6db2bf606e2d"
+  },
+  "source_digest": "fdb1bc2ae92f8c545695480d6ef9bc91f8b2d8e82dfe2d724a1f6db2bf606e2d",
+  "sources": {
+    "README.md": {
+      "sha256": "fdb1bc2ae92f8c545695480d6ef9bc91f8b2d8e82dfe2d724a1f6db2bf606e2d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Matching\nimport Mathlib.Combinatorics.SimpleGraph.DegreeSum\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Tactic\n\n/-- Label the root by 1 and the children of label v by 2v and 2v+1. -/\ndef SamadzadehPairedCoalition.perfectBinaryTree (h : ℕ) :\n    SimpleGraph (Fin (2 ^ (h + 1) - 1)) :=\n  SimpleGraph.fromRel fun x y =>\n    y.val + 1 = 2 * (x.val + 1) ∨ y.val + 1 = 2 * (x.val + 1) + 1\n\n/-- A dominating set that is the vertex set of a matching subgraph. -/\ndef SamadzadehPairedCoalition.IsPairedDominating {V : Type*}\n    (G : SimpleGraph V) (S : Set V) : Prop :=\n  (∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w) ∧\n    ∃ M : G.Subgraph, M.verts = S ∧ M.IsMatching\n\n/-- Disjoint sets form a coalition when only their union is paired dominating. -/\ndef SamadzadehPairedCoalition.IsPairedCoalition {V : Type*}\n    (G : SimpleGraph V) (A B : Set V) : Prop :=\n  Disjoint A B ∧ ¬ SamadzadehPairedCoalition.IsPairedDominating G A ∧\n    ¬ SamadzadehPairedCoalition.IsPairedDominating G B ∧\n    SamadzadehPairedCoalition.IsPairedDominating G (A ∪ B)\n\n/-- Partition into nonempty blocks, each with another block as a coalition partner. -/\ndef SamadzadehPairedCoalition.IsPCPartition {V : Type*}\n    (G : SimpleGraph V) (π : Finset (Set V)) : Prop :=\n  (∀ A ∈ π, A.Nonempty) ∧ (π : Set (Set V)).PairwiseDisjoint id ∧\n    (∀ v, ∃ A ∈ π, v ∈ A) ∧\n    ∀ A ∈ π, ¬ SamadzadehPairedCoalition.IsPairedDominating G A ∧\n      ∃ B ∈ π, B ≠ A ∧ SamadzadehPairedCoalition.IsPairedCoalition G A B\n\n/-- The largest order of a paired coalition partition for a finite graph, or zero. -/\nnoncomputable def SamadzadehPairedCoalition.pcNumber {V : Type*} (G : SimpleGraph V) : ℕ :=\n  sSup {k | ∃ π : Finset (Set V), SamadzadehPairedCoalition.IsPCPartition G π ∧ π.card = k}\n\n/-- Conjecture 1 of Samadzadeh, Mojdeh and Nadimi. -/\ndef wishpool_target_prop : Prop :=\n  ∀ h : ℕ, 1 ≤ h →\n    SamadzadehPairedCoalition.pcNumber (SamadzadehPairedCoalition.perfectBinaryTree h) =\n      if h = 2 then 5 else if Odd h then 3 else 0\n",
+    "state": "preparing",
+    "target_digest": "96e60870dd62ea7a0754bc89f5a97e963dc5b1363b9efab743a8cde331217d31"
+  },
+  "target_id": "proposition"
+}
