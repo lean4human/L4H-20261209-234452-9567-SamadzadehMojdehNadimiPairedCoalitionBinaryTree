@@ -24,6 +24,30 @@
           "value": "该公式预测哪些高度的完美二叉树具有配对联盟划分，以及这些高度各自能达到的最大部分数。"
         }
       },
+      "review": {
+        "boundary_cases": "The cases h = 1, 2, 3 and 4 take the values 3, 5, 3 and 0 in the proposed formula. The section starts at h = 1. Zero partition number handles the absence of a partition.",
+        "correspondence": {
+          "conclusion": "The target gives equality to five at height two, three at odd heights and zero at all other positive heights, in the same order as the paper.",
+          "correspondence": "The positive-height binder selects the heap tree, pcNumber applies the source partition maximum, and the nested conditional reproduces the displayed cases.",
+          "definitions": "Section 1, p. 2 and §4.2, p. 9 define the graph conventions, paired domination, coalition, vertex partition, PC and height. Each definition has a corresponding Lean expression in the frozen target.",
+          "hypotheses": "The only quantitative hypothesis is that the natural-number height is positive. The finite simple undirected perfect binary tree at that height is supplied by the tree constructor.",
+          "reviewer": "site-review-tcyQ6UWBOjoOCSOCvOqSFILoYVCPCFl86KjGnwtNjg0",
+          "scope": "This registration covers Conjecture 1. The p. 12 remark about excluding value four for h ≥ 5 and the §6 research problems have their own source coordinates.",
+          "source_statement": "Conjecture 1 in arXiv:2402.10842v4, §4.2, p. 12, gives three exact values of PC(T(h)) according to height. Section 4.2 begins with the positive heights one and two."
+        },
+        "dependencies": "The frozen source target uses only Mathlib imports, graph adjacency and matching subgraphs, set and finset predicates, and the natural supremum. The later disproof is cited separately at its pinned revision.",
+        "domains": "The height and partition orders are natural numbers. The graph at height h has 2^(h+1) − 1 vertices, with the same undirected adjacency and root-to-leaf height as in the paper.",
+        "evidence": {
+          "audit_sha256": "35963f8da0b879c2eb10c1f92b7f1843db97808ee81fdcc5cda1cb5d275e891c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "62f408688652da973d05bf7c34efafb9a9b3c707f67a2a7bdb99e0dc9ca07fde"
+        },
+        "nonvacuity": "The construction provides a tree at every positive height. Height one already admits the three-singleton pc-partition, and height five is a permitted odd instance.",
+        "preparer": "site-publication-dadf807706a7dd08a461a7efda24587dcec4c0f9",
+        "reviewer": "site-review-tcyQ6UWBOjoOCSOCvOqSFILoYVCPCFl86KjGnwtNjg0",
+        "source_sha256": "fdb1bc2ae92f8c545695480d6ef9bc91f8b2d8e82dfe2d724a1f6db2bf606e2d",
+        "target_digest": "96e60870dd62ea7a0754bc89f5a97e963dc5b1363b9efab743a8cde331217d31"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Samadzadeh",
@@ -36,7 +60,7 @@
         "revision": "dadf807706a7dd08a461a7efda24587dcec4c0f9",
         "sha256": "fdb1bc2ae92f8c545695480d6ef9bc91f8b2d8e82dfe2d724a1f6db2bf606e2d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96e60870dd62ea7a0754bc89f5a97e963dc5b1363b9efab743a8cde331217d31"
     }
   }
