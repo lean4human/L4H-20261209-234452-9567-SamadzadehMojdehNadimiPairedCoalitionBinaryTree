@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For h = 1, the labels are 1, 2 and 3, so the root and its two leaf children realize the first source instance.",
+      "clause": "perfect-binary-tree",
+      "conclusion": "The labels 1 through 2^(h+1) − 1 give precisely the root at depth zero and all levels through h, with two children at each depth below h.",
+      "definitions": "Label x.val + 1 is the heap label of vertex x. The two equalities give the two child labels and SimpleGraph.fromRel yields undirected adjacency.",
+      "dependencies": "The representation uses natural powers, the finite initial segment Fin and the Mathlib SimpleGraph.fromRel constructor.",
+      "hypotheses": "The manuscript assumes a finite simple undirected graph. Heap labels in Fin implement a finite vertex type and SimpleGraph enforces symmetry and irreflexivity.",
+      "nonvacuity": "Every positive h determines a nonempty label interval containing 1, and the heap construction includes the tree for each such height.",
+      "quantifiers": "For each permitted height h, the target instantiates one finite perfect binary tree, the rooted tree determined up to isomorphism by that height.",
+      "scope_and_credit": "Section 4.2, p. 9, defines T(h) by the common root-to-leaf distance. The heap encoding represents that rooted shape for the three authors’ conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex already in S satisfies the domination disjunction by membership. A singleton in a simple graph cannot also satisfy the matching conjunct.",
+      "clause": "paired-domination",
+      "conclusion": "Conversely, the edges of any perfect matching in G[S] give a matching subgraph with vertex set S. The two conjuncts give the paper’s paired domination condition.",
+      "definitions": "A matching subgraph with vertex set exactly S uses edges of G with endpoints in S, so its edges are a perfect matching of the induced graph on S.",
+      "dependencies": "This clause uses Mathlib graph adjacency, subgraphs, and SimpleGraph.Subgraph.IsMatching together with vertex-set equality.",
+      "hypotheses": "The condition uses membership of w in S together with adjacency in G. Both domination and the matching witness are required.",
+      "nonvacuity": "This definition admits witnesses. In T(1), the root together with either one of its children dominates the tree and the edge between them covers the chosen pair.",
+      "quantifiers": "Domination ranges over every vertex v. For each vertex outside S the witness w may vary with v. One matching subgraph covers the selected set.",
+      "scope_and_credit": "The manuscript follows the definitions of dominating and paired dominating sets in §1, p. 2, which the authors use in Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one member is empty, the union equals the other member and the individual negative condition contradicts the positive union condition.",
+      "clause": "paired-coalition",
+      "conclusion": "The conjunction gives exactly the coalition test that the partition definition applies to its proposed pair of blocks.",
+      "definitions": "The four conjuncts encode disjointness, failure of paired domination for each member, and paired domination for the union.",
+      "dependencies": "Coalition membership uses the previously defined IsPairedDominating predicate on A, B and their set union.",
+      "hypotheses": "A and B are vertex subsets of a single simple graph. The disjointness condition is required of the coalition pair.",
+      "nonvacuity": "The root singleton and either child singleton of T(1) are disjoint and have a paired dominating union, so the conditions permit actual coalitions.",
+      "quantifiers": "The predicate on A and B checks both named sets individually and checks their joint union in the same graph G.",
+      "scope_and_credit": "The original clause is Definition 1.1 on p. 2, where the authors call the two constituent sets pc-partners.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For each T(h) the root forces any covering family to be nonempty. A family with a single block fails the distinct-partner condition.",
+      "clause": "pc-partition",
+      "conclusion": "The existential partner condition together with the first three conjuncts gives exactly a vertex partition satisfying Definition 1.2.",
+      "definitions": "A finset of vertex sets represents the partition. Nonemptiness, pairwise disjointness and coverage establish the vertex-partition conditions.",
+      "dependencies": "This clause depends on Finset, set disjointness and the coalition test, which entails that both members fail paired domination.",
+      "hypotheses": "The k blocks are counted as sets, hence without duplicates. Each is tested for paired domination and for an admissible partner.",
+      "nonvacuity": "In the three-singleton partition of T(1), the root can partner with either leaf and each leaf can partner with the root.",
+      "quantifiers": "For every vertex v some block contains v, and for every block A there exists a distinct partner B within the same partition.",
+      "scope_and_credit": "Definition 1.2 on p. 2 requires a partner per part. The formulation allows the same part to partner with several other parts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the graph has no pc-partition, the comprehension is empty. If it has a partition, its witnessed order contributes to the same supremum.",
+      "clause": "maximum-and-zero",
+      "conclusion": "The natural supremum computes the greatest achievable partition order and sends an empty set of achievable orders to zero.",
+      "definitions": "The witness equation π.card = k records the number of blocks. On a finite graph, a nonempty bounded subset of naturals has its supremum as a maximum.",
+      "dependencies": "The clause uses the natural-number supremum supplied by Mathlib and the preceding IsPCPartition predicate as its admissibility test.",
+      "hypotheses": "The target evaluates pcNumber only on finite heap trees. Nonempty pairwise disjoint blocks bound their count by the finite number of vertices.",
+      "nonvacuity": "A three-block partition exists for T(1). Thus the maximum convention has a concrete nonempty case in the quantified family.",
+      "quantifiers": "The natural orders range over all existentially witnessed pc-partitions of the chosen graph. The supremum is taken over exactly those orders.",
+      "scope_and_credit": "Definition 1.2 and the immediately following paragraph on p. 2 give the maximum order and explicitly prescribe zero when absent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The section begins with T(1) and T(2). The frozen positive-height formulation begins at h = 1 and leaves the one-vertex T(0) outside its binder.",
+      "clause": "positive-height",
+      "conclusion": "At each permitted height the equation compares the paired coalition number of that height’s tree with the specified natural number.",
+      "definitions": "Height is root-to-leaf distance in edges. The root is at depth zero and the tree argument has type ℕ.",
+      "dependencies": "The quantifier uses ℕ and its standard order, together with the previously defined tree and paired coalition number.",
+      "hypotheses": "The quantitative hypothesis is 1 ≤ h. The tree shape enters through perfectBinaryTree h and supplies the finite graph domain.",
+      "nonvacuity": "The height-one tree already satisfies the antecedent. Every larger natural height also instantiates the claim.",
+      "quantifiers": "The binder ranges over all natural heights, and the implication makes the equality an obligation for every height at least one.",
+      "scope_and_credit": "The v4 conjecture is phrased for the height-h perfect binary tree in §4.2. Positive heights follow the section’s starting cases and the archived interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test is true at height two and false at heights one and four, where the other branches specify the values.",
+      "clause": "height-two-value",
+      "conclusion": "For h = 2 the common equation states PC(T(2)) = 5, including maximality through the definition of PC.",
+      "definitions": "The first conditional tests equality of natural heights with two, and its result is the natural number five.",
+      "dependencies": "The branch uses natural equality and the registered pcNumber on the height-two perfect binary tree.",
+      "hypotheses": "The case requires h = 2 under the height domain. Parity is considered only after failure of the first test.",
+      "nonvacuity": "Height two is positive and the heap construction gives seven vertices, so this clause applies to an actual tree.",
+      "quantifiers": "The universal height quantifier remains in scope. A positive height satisfying h = 2 selects this branch.",
+      "scope_and_credit": "The value appears as the first case of Conjecture 1 on p. 12 and is already recorded for T(2) at the start of §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cases h = 1, 3, and 5 all select three. The paper supplies the first two values and the fixed later refutation uses height five.",
+      "clause": "odd-height-value",
+      "conclusion": "The source equation is PC(T(h)) = 3 throughout this branch, a claim about the maximum over all admissible partitions.",
+      "definitions": "Lean Odd h is natural-number oddness, corresponding to the manuscript’s condition that h is odd.",
+      "dependencies": "The branch uses Lean natural parity and the natural-valued pcNumber defined by the admissible partition orders.",
+      "hypotheses": "The branch is reached when h is different from two and Odd h holds. The latter entails the former in this domain.",
+      "nonvacuity": "Height five is an odd positive natural and gives a 63-vertex example to which the quantified equality applies.",
+      "quantifiers": "For every positive odd natural height the outer claim requires this value. Odd heights automatically fail the equality test with two.",
+      "scope_and_credit": "Conjecture 1 on p. 12 supplies the universal odd-height prediction. The TrureTuring declaration cites the conjecture and refutes it at h = 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The height-four tree is the first instance of this branch, with the value zero stated in Proposition 4.12 on pp. 11–12.",
+      "clause": "remaining-height-value",
+      "conclusion": "The equality PC(T(h)) = 0 uses the paper’s convention for the absence of a pc-partition.",
+      "definitions": "The final else of the nested conditional follows a false height-two test and a false oddness test, identifying the remaining positive even heights.",
+      "dependencies": "This clause uses the final Lean conditional branch and the zero-compatible natural supremum from pcNumber.",
+      "hypotheses": "Within the positive natural domain these heights satisfy h ≥ 4 and are even. No graph hypothesis beyond the tree construction is added.",
+      "nonvacuity": "The branch applies to concrete finite graphs, beginning with T(4) on 31 vertices and including every larger even height.",
+      "quantifiers": "For each permitted height falling outside the first two cases, the universal equation applies with right-hand side zero.",
+      "scope_and_credit": "Conjecture 1 on p. 12 asserts the residual zero value. The full target keeps this branch even though the later disproof acts on the odd branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "62f408688652da973d05bf7c34efafb9a9b3c707f67a2a7bdb99e0dc9ca07fde",
+  "repository": "lean4human/L4H-20261209-234452-9567-SamadzadehMojdehNadimiPairedCoalitionBinaryTree",
+  "reviewer_operation": "site-review-tcyQ6UWBOjoOCSOCvOqSFILoYVCPCFl86KjGnwtNjg0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine paired excerpts cover the perfect binary tree and its height, paired domination, paired coalitions, the pc-partition and its zero-compatible maximum, the universal positive-height domain and all three exact values of Conjecture 1. The manuscript agrees with Definitions 1.1–1.2 and their surrounding text on p. 2, the height convention on p. 9, and the display on p. 12. The final remark on p. 12 and the questions in §6 are additional research coordinates.",
+  "source_digest": "fdb1bc2ae92f8c545695480d6ef9bc91f8b2d8e82dfe2d724a1f6db2bf606e2d",
+  "target_id": "proposition"
+}
